@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Centro de Capacitacion</title>
+  <link rel="stylesheet" href="/static/css/estilos.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <h1>Centro de Capacitacion - Dashboard</h1>
+  <p>Analisis de inscripciones - 4452 operaciones - 2024-2025</p>
+</header>
+<main class="contenedor">
+
+  <section class="filtros card">
+    <div class="filtro"><label>Anio</label><select id="f-anio"><option value="">Todos</option></select></div>
+    <div class="filtro"><label>Mes</label>
+      <select id="f-mes">
+        <option value="">Todos</option>
+        <option value="1">Enero</option><option value="2">Febrero</option>
+        <option value="3">Marzo</option><option value="4">Abril</option>
+        <option value="5">Mayo</option><option value="6">Junio</option>
+        <option value="7">Julio</option><option value="8">Agosto</option>
+        <option value="9">Septiembre</option><option value="10">Octubre</option>
+        <option value="11">Noviembre</option><option value="12">Diciembre</option>
+      </select>
+    </div>
+    <div class="filtro"><label>Ciudad</label><select id="f-ciudad"><option value="">Todas</option></select></div>
+    <div class="filtro"><label>Categoria</label><select id="f-categoria"><option value="">Todas</option></select></div>
+    <div class="filtro"><label>&nbsp;</label><button id="btn-limpiar" class="btn-sec">Limpiar filtros</button></div>
+  </section>
+
+  <section class="kpis">
+    <div class="card kpi"><span class="kpi-icono">OK</span><p class="kpi-titulo">Operaciones completadas</p><p class="kpi-valor" id="kpi-completadas">-</p></div>
+    <div class="card kpi"><span class="kpi-icono">$</span><p class="kpi-titulo">Ingresos (USD)</p><p class="kpi-valor" id="kpi-ingresos">-</p></div>
+    <div class="card kpi"><span class="kpi-icono">+</span><p class="kpi-titulo">Margen bruto (USD)</p><p class="kpi-valor" id="kpi-margen">-</p></div>
+    <div class="card kpi"><span class="kpi-icono">X</span><p class="kpi-titulo">% Cancelaciones</p><p class="kpi-valor" id="kpi-cancelaciones">-</p></div>
+  </section>
+
+  <section class="graficos">
+    <div class="card grafico"><h2>Tendencia mensual de ingresos</h2><canvas id="chart-tendencia"></canvas></div>
+    <div class="card grafico"><h2>Ingresos por sede</h2><canvas id="chart-sedes"></canvas></div>
+    <div class="card grafico"><h2>Top 5 cursos mas solicitados</h2><canvas id="chart-top5"></canvas></div>
+    <div class="card grafico"><h2>Horas por area y trimestre</h2><canvas id="chart-trimestre"></canvas></div>
+  </section>
+
+  <section class="card respuesta">
+    <h2>Respuesta a la pregunta asignada</h2>
+    <p><strong>Que area acumula mas horas de formacion por trimestre?</strong></p>
+    <p id="respuesta-area">Calculando...</p>
+    <p><strong>Decision sugerida:</strong> <span id="respuesta-decision"></span></p>
+  </section>
+
+  <section class="card tabla-seccion">
+    <div class="tabla-header">
+      <h2>Registros de inscripciones</h2>
+      <div class="tabla-controles">
+        <input type="text" id="buscador" placeholder="Buscar curso, codigo, ciudad...">
+        <button id="btn-export" class="btn-primario">Exportar CSV</button>
+        <button id="btn-pdf" class="btn-sec">Imprimir / PDF</button>
+      </div>
+    </div>
+    <div class="tabla-wrap"><table>
+      <thead><tr><th>ID</th><th>Fecha</th><th>Participante</th><th>Curso</th><th>Categoria</th><th>Ciudad</th><th>Horas</th><th>Estado</th><th>Importe</th></tr></thead>
+      <tbody id="tbody-registros"></tbody>
+    </table></div>
+    <div class="paginacion">
+      <button id="btn-prev">Anterior</button>
+      <span id="info-pagina">Pagina 1</span>
+      <button id="btn-next">Siguiente</button>
+    </div>
+  </section>
+
+</main>
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>
+"@ | Set-Content -Path "templates\index.html" -Encoding ASCII -Force
+
+Write-Host "OK index.html" -ForegroundColor Green
